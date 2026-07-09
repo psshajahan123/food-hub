@@ -1,0 +1,136 @@
+/* ============================================================
+   FoodHub — Global styles & design tokens
+   Design language: "kitchen order ticket" — perforated edges,
+   rubber-stamp rating badges, monospace figures for money.
+   ============================================================ */
+@import "tailwindcss";
+
+@theme {
+  /* --- Color tokens ------------------------------------------------ */
+  --color-cream: #faf7f2;      /* app background, warm paper */
+  --color-paper: #ffffff;      /* card surfaces */
+  --color-ink: #14201c;        /* primary text, near-black forest */
+  --color-ink-soft: #4b5a52;   /* secondary text */
+  --color-teal: #0e6e5c;       /* brand primary */
+  --color-teal-dark: #0a4f41;  /* brand primary, pressed/hover */
+  --color-teal-soft: #e4f1ec;  /* tinted backgrounds */
+  --color-mango: #ffb100;      /* accent — CTAs, ratings, badges */
+  --color-mango-dark: #e69d00;
+  --color-chili: #d64545;      /* errors, discounts, spicy tags */
+  --color-line: #e4ded2;       /* hairline borders / perforation */
+
+  /* --- Type tokens --------------------------------------------------- */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  /* --- Radius / shadow tokens ---------------------------------------- */
+  --radius-ticket: 0.9rem;
+  --shadow-ticket: 0 1px 2px rgba(20, 32, 28, 0.04), 0 8px 24px rgba(20, 32, 28, 0.07);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  /* Visible keyboard focus everywhere — accessibility floor */
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* The signature "ticket" surface used across cards, receipts, modals */
+  .ticket {
+    background: var(--color-paper);
+    border-radius: var(--radius-ticket);
+    box-shadow: var(--shadow-ticket);
+    position: relative;
+  }
+
+  /* Dotted perforation strip — evokes a tear-off receipt edge */
+  .perf-edge {
+    background-image: radial-gradient(circle, var(--color-cream) 2px, transparent 2.2px);
+    background-size: 14px 100%;
+    background-repeat: repeat-x;
+    background-position: left center;
+    height: 10px;
+  }
+
+  /* Rubber-stamp style rating badge */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+    transform: rotate(-2deg);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  .price {
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    background-color: var(--color-teal);
+    color: white;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-teal-dark);
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .container-app {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Lazy image fade-in once loaded */
+  .img-lazy {
+    background-color: var(--color-teal-soft);
+  }
+}
+
+/* Skeleton shimmer for loaders */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eee7db 0px, #f6f1e8 40px, #eee7db 80px);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}

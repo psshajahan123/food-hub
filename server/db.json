@@ -1,0 +1,228 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Admin User",
+      "email": "admin@foodhub.dev",
+      "password": "admin123",
+      "role": "admin",
+      "phone": "9800000000",
+      "addresses": [
+        { "id": "a1", "label": "Head Office", "line1": "12 Ticket Lane", "city": "Kochi", "zip": "682001", "isDefault": true }
+      ]
+    },
+    {
+      "id": "u2",
+      "name": "Aisha Rahman",
+      "email": "aisha@example.com",
+      "password": "password123",
+      "role": "user",
+      "phone": "9812345678",
+      "addresses": [
+        { "id": "a2", "label": "Home", "line1": "4B Palm Residency, MG Road", "city": "Kochi", "zip": "682016", "isDefault": true },
+        { "id": "a3", "label": "Work", "line1": "Suite 210, Marine Tower", "city": "Kochi", "zip": "682031", "isDefault": false }
+      ]
+    }
+  ],
+
+  "restaurants": [
+    {
+      "id": "r1",
+      "name": "Malabar Spice Kitchen",
+      "cuisine": ["Kerala", "South Indian"],
+      "rating": 4.6,
+      "ratingCount": 812,
+      "deliveryTimeMins": 28,
+      "deliveryFee": 25,
+      "minOrder": 150,
+      "isOpen": true,
+      "priceForTwo": 400,
+      "image": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=800",
+      "banner": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=1600",
+      "address": "MG Road, Kochi",
+      "reviews": [
+        { "id": "rv1", "user": "Aisha Rahman", "rating": 5, "comment": "The appam and stew tasted just like home cooking. Fast delivery too.", "date": "2026-06-02" },
+        { "id": "rv2", "user": "Vishnu Menon", "rating": 4, "comment": "Great karimeen fry, portion could be bigger for the price.", "date": "2026-06-18" }
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "Punjab Da Dhaba",
+      "cuisine": ["North Indian", "Punjabi"],
+      "rating": 4.4,
+      "ratingCount": 1203,
+      "deliveryTimeMins": 35,
+      "deliveryFee": 30,
+      "minOrder": 200,
+      "isOpen": true,
+      "priceForTwo": 500,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=800",
+      "banner": "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=1600",
+      "address": "Panampilly Nagar, Kochi",
+      "reviews": [
+        { "id": "rv3", "user": "Rahul Nair", "rating": 5, "comment": "Butter chicken is rich and the naan is always fresh off the tawa.", "date": "2026-05-27" }
+      ]
+    },
+    {
+      "id": "r3",
+      "name": "Wok This Way",
+      "cuisine": ["Chinese", "Asian"],
+      "rating": 4.2,
+      "ratingCount": 645,
+      "deliveryTimeMins": 25,
+      "deliveryFee": 20,
+      "minOrder": 150,
+      "isOpen": true,
+      "priceForTwo": 450,
+      "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=800",
+      "banner": "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=1600",
+      "address": "Kakkanad, Kochi",
+      "reviews": [
+        { "id": "rv4", "user": "Aisha Rahman", "rating": 4, "comment": "Noodles were a little oily but the manchurian balls were addictive.", "date": "2026-06-10" }
+      ]
+    },
+    {
+      "id": "r4",
+      "name": "Pizzeria Forno",
+      "cuisine": ["Italian", "Pizza"],
+      "rating": 4.7,
+      "ratingCount": 990,
+      "deliveryTimeMins": 30,
+      "deliveryFee": 35,
+      "minOrder": 250,
+      "isOpen": true,
+      "priceForTwo": 600,
+      "image": "https://images.unsplash.com/photo-1548369937-47519962c11a?q=80&w=800",
+      "banner": "https://images.unsplash.com/photo-1548369937-47519962c11a?q=80&w=1600",
+      "address": "Edappally, Kochi",
+      "reviews": [
+        { "id": "rv5", "user": "Vishnu Menon", "rating": 5, "comment": "Thin crust margherita is the real deal, wood-fired taste comes through.", "date": "2026-06-21" }
+      ]
+    },
+    {
+      "id": "r5",
+      "name": "Burger Barrel",
+      "cuisine": ["American", "Burgers"],
+      "rating": 4.1,
+      "ratingCount": 530,
+      "deliveryTimeMins": 22,
+      "deliveryFee": 20,
+      "minOrder": 120,
+      "isOpen": true,
+      "priceForTwo": 350,
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800",
+      "banner": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1600",
+      "address": "Vyttila, Kochi",
+      "reviews": []
+    },
+    {
+      "id": "r6",
+      "name": "Saigon Street",
+      "cuisine": ["Vietnamese", "Asian"],
+      "rating": 4.5,
+      "ratingCount": 410,
+      "deliveryTimeMins": 32,
+      "deliveryFee": 30,
+      "minOrder": 180,
+      "isOpen": false,
+      "priceForTwo": 480,
+      "image": "https://images.unsplash.com/photo-1585909695284-32d2985ac9c0?q=80&w=800",
+      "banner": "https://images.unsplash.com/photo-1585909695284-32d2985ac9c0?q=80&w=1600",
+      "address": "Fort Kochi",
+      "reviews": [
+        { "id": "rv6", "user": "Rahul Nair", "rating": 5, "comment": "Pho broth is deep and the spring rolls stay crisp even after delivery.", "date": "2026-05-30" }
+      ]
+    },
+    {
+      "id": "r7",
+      "name": "Tandoor & Tales",
+      "cuisine": ["North Indian", "Mughlai"],
+      "rating": 4.3,
+      "ratingCount": 720,
+      "deliveryTimeMins": 33,
+      "deliveryFee": 25,
+      "minOrder": 200,
+      "isOpen": true,
+      "priceForTwo": 550,
+      "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=800",
+      "banner": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=1600",
+      "address": "Kaloor, Kochi",
+      "reviews": []
+    },
+    {
+      "id": "r8",
+      "name": "Green Leaf Deli",
+      "cuisine": ["Healthy", "Salads"],
+      "rating": 4.0,
+      "ratingCount": 260,
+      "deliveryTimeMins": 20,
+      "deliveryFee": 15,
+      "minOrder": 100,
+      "isOpen": true,
+      "priceForTwo": 380,
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800",
+      "banner": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1600",
+      "address": "Kadavanthra, Kochi",
+      "reviews": []
+    }
+  ],
+
+  "foods": [
+    { "id": "f1", "restaurantId": "r1", "name": "Appam with Vegetable Stew", "category": "Breakfast", "price": 140, "isVeg": true, "popular": true, "description": "Lace-thin rice pancakes with a coconut-milk vegetable stew.", "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=600" },
+    { "id": "f2", "restaurantId": "r1", "name": "Karimeen Pollichathu", "category": "Main Course", "price": 320, "isVeg": false, "popular": true, "description": "Pearl spot fish marinated in spices, wrapped and grilled in banana leaf.", "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=600" },
+    { "id": "f3", "restaurantId": "r1", "name": "Kerala Parotta & Beef Curry", "category": "Main Course", "price": 220, "isVeg": false, "popular": true, "description": "Layered flatbread served with slow-cooked spiced beef curry.", "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=600" },
+    { "id": "f4", "restaurantId": "r1", "name": "Sadya Thali", "category": "Main Course", "price": 260, "isVeg": true, "popular": false, "description": "Traditional banana-leaf meal with rice, sambar, avial and payasam.", "image": "https://images.unsplash.com/photo-1631292784640-2b24be784d5d?q=80&w=600" },
+    { "id": "f5", "restaurantId": "r1", "name": "Banana Chips", "category": "Snacks", "price": 60, "isVeg": true, "popular": false, "description": "Crisp coconut-oil fried banana chips, lightly salted.", "image": "https://images.unsplash.com/photo-1621939514649-280e0682d95c?q=80&w=600" },
+
+    { "id": "f6", "restaurantId": "r2", "name": "Butter Chicken", "category": "Main Course", "price": 280, "isVeg": false, "popular": true, "description": "Char-grilled chicken simmered in a velvety tomato-butter gravy.", "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=600" },
+    { "id": "f7", "restaurantId": "r2", "name": "Amritsari Chole", "category": "Main Course", "price": 180, "isVeg": true, "popular": true, "description": "Tangy chickpea curry simmered with dried pomegranate and spices.", "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=600" },
+    { "id": "f8", "restaurantId": "r2", "name": "Garlic Naan", "category": "Breads", "price": 55, "isVeg": true, "popular": false, "description": "Tandoor-baked leavened bread topped with roasted garlic and butter.", "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=600" },
+    { "id": "f9", "restaurantId": "r2", "name": "Paneer Tikka", "category": "Starters", "price": 210, "isVeg": true, "popular": true, "description": "Smoky skewered cottage cheese marinated in yoghurt and spices.", "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?q=80&w=600" },
+    { "id": "f10", "restaurantId": "r2", "name": "Lassi", "category": "Beverages", "price": 70, "isVeg": true, "popular": false, "description": "Chilled, whipped yoghurt drink, sweet or salted.", "image": "https://images.unsplash.com/photo-1626200926749-7d99a48d1dc8?q=80&w=600" },
+
+    { "id": "f11", "restaurantId": "r3", "name": "Veg Hakka Noodles", "category": "Main Course", "price": 160, "isVeg": true, "popular": true, "description": "Stir-fried noodles tossed with julienned vegetables and soy.", "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=600" },
+    { "id": "f12", "restaurantId": "r3", "name": "Chilli Chicken", "category": "Main Course", "price": 220, "isVeg": false, "popular": true, "description": "Crispy fried chicken tossed in a fiery soy-chilli glaze.", "image": "https://images.unsplash.com/photo-1626082893212-4d16c39d1de1?q=80&w=600" },
+    { "id": "f13", "restaurantId": "r3", "name": "Veg Manchurian", "category": "Starters", "price": 150, "isVeg": true, "popular": false, "description": "Deep-fried vegetable dumplings in a sweet-tangy sauce.", "image": "https://images.unsplash.com/photo-1625938144755-652e08e359b7?q=80&w=600" },
+    { "id": "f14", "restaurantId": "r3", "name": "Dim Sum Basket", "category": "Starters", "price": 190, "isVeg": false, "popular": true, "description": "Steamed pork and prawn dumplings, six pieces, served with chilli oil.", "image": "https://images.unsplash.com/photo-1563245372-f21724e3856d?q=80&w=600" },
+
+    { "id": "f15", "restaurantId": "r4", "name": "Margherita Pizza", "category": "Pizza", "price": 280, "isVeg": true, "popular": true, "description": "Wood-fired classic with San Marzano tomato, mozzarella and basil.", "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=600" },
+    { "id": "f16", "restaurantId": "r4", "name": "Pepperoni Pizza", "category": "Pizza", "price": 340, "isVeg": false, "popular": true, "description": "Spiced pepperoni, mozzarella and a tangy tomato base.", "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600" },
+    { "id": "f17", "restaurantId": "r4", "name": "Aglio Olio Pasta", "category": "Pasta", "price": 260, "isVeg": true, "popular": false, "description": "Spaghetti tossed in garlic-infused olive oil and red chilli flakes.", "image": "https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?q=80&w=600" },
+    { "id": "f18", "restaurantId": "r4", "name": "Tiramisu", "category": "Desserts", "price": 180, "isVeg": true, "popular": true, "description": "Layers of espresso-soaked sponge and mascarpone cream.", "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600" },
+
+    { "id": "f19", "restaurantId": "r5", "name": "Classic Beef Burger", "category": "Burgers", "price": 190, "isVeg": false, "popular": true, "description": "Grilled beef patty, cheddar, lettuce and house sauce in a brioche bun.", "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600" },
+    { "id": "f20", "restaurantId": "r5", "name": "Crispy Veg Burger", "category": "Burgers", "price": 150, "isVeg": true, "popular": false, "description": "Crumb-fried vegetable patty with mint mayo and pickles.", "image": "https://images.unsplash.com/photo-1520072959219-c595dc870360?q=80&w=600" },
+    { "id": "f21", "restaurantId": "r5", "name": "Loaded Cheese Fries", "category": "Sides", "price": 140, "isVeg": true, "popular": true, "description": "Crisp fries smothered in cheese sauce, jalapenos and chives.", "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=600" },
+    { "id": "f22", "restaurantId": "r5", "name": "Chocolate Shake", "category": "Beverages", "price": 130, "isVeg": true, "popular": false, "description": "Thick chocolate malt shake topped with whipped cream.", "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600" },
+
+    { "id": "f23", "restaurantId": "r7", "name": "Chicken Biryani", "category": "Main Course", "price": 260, "isVeg": false, "popular": true, "description": "Long-grain basmati layered with saffron and slow-cooked chicken.", "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=600" },
+    { "id": "f24", "restaurantId": "r7", "name": "Seekh Kebab", "category": "Starters", "price": 230, "isVeg": false, "popular": false, "description": "Minced mutton skewers, char-grilled with ginger and garam masala.", "image": "https://images.unsplash.com/photo-1600335895229-6e75511892c8?q=80&w=600" },
+
+    { "id": "f25", "restaurantId": "r8", "name": "Quinoa Buddha Bowl", "category": "Salads", "price": 220, "isVeg": true, "popular": true, "description": "Quinoa, roasted chickpeas, avocado and a lemon-tahini dressing.", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=600" },
+    { "id": "f26", "restaurantId": "r8", "name": "Grilled Chicken Salad", "category": "Salads", "price": 240, "isVeg": false, "popular": false, "description": "Grilled chicken breast over greens with a citrus vinaigrette.", "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600" },
+    { "id": "f27", "restaurantId": "r8", "name": "Cold-Pressed Detox Juice", "category": "Beverages", "price": 110, "isVeg": true, "popular": false, "description": "Beetroot, carrot, apple and ginger, cold-pressed to order.", "image": "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?q=80&w=600" }
+  ],
+
+  "orders": [
+    {
+      "id": "o1",
+      "userId": "u2",
+      "restaurantId": "r1",
+      "restaurantName": "Malabar Spice Kitchen",
+      "items": [
+        { "foodId": "f1", "name": "Appam with Vegetable Stew", "price": 140, "qty": 2 },
+        { "foodId": "f5", "name": "Banana Chips", "price": 60, "qty": 1 }
+      ],
+      "subtotal": 340,
+      "deliveryFee": 25,
+      "tax": 17,
+      "discount": 0,
+      "promo": null,
+      "total": 382,
+      "address": "4B Palm Residency, MG Road, Kochi 682016",
+      "paymentMethod": "UPI",
+      "status": "Delivered",
+      "createdAt": "2026-06-28T12:30:00.000Z"
+    }
+  ]
+}
