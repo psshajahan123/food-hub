@@ -158,13 +158,40 @@ Output is written to `dist/`.
 npm run preview
 ```
 
-### Deploy to Vercel
+### Deploying to Vercel
+
+You have two options. **Option A is recommended** — it's more robust and is how a real production app would be set up. Option B is a quick single-deploy demo with an important limitation.
+
+#### Option A (recommended): frontend on Vercel, API on Render/Railway
+
+The mock API needs a persistent disk to actually save signups, orders, and admin edits. Vercel's serverless functions don't have one, so host the API somewhere that does:
+
+1. **Deploy the API** to [Render](https://render.com) (or Railway/Fly.io):
+   - New **Web Service** → connect this repo.
+   - Build command: `npm install`
+   - Start command: `npx json-server server/db.json --port $PORT --host 0.0.0.0`
+   - Copy the resulting URL, e.g. `https://foodhub-api.onrender.com`.
+   - *(Free tiers spin down when idle — the first request after a while will be slow to wake up.)*
+
+2. **Deploy the frontend** to Vercel:
+   ```bash
+   npm install -g vercel
+   vercel
+   ```
+   Or connect the repo at vercel.com/new. Vercel auto-detects Vite (`npm run build` → `dist`).
+   - In **Project Settings → Environment Variables**, add `VITE_API_BASE_URL` = your Render URL from step 1.
+   - Redeploy so the env var takes effect.
+
+#### Option B: everything on Vercel (single deploy, demo-only)
+
+This repo includes `api/index.js`, a Vercel Serverless Function that wraps JSON Server, so you *can* deploy both frontend and API from one Vercel project with no second service.
 
 ```bash
-npm install -g vercel
 vercel
 ```
-Or connect the repo at vercel.com/new — Vercel auto-detects Vite. Set **Build command** to `npm run build` and **Output directory** to `dist`. Add `VITE_API_BASE_URL` as an environment variable pointing at your deployed API.
+Then set `VITE_API_BASE_URL=/api` as an environment variable (a relative path works because both the frontend and API share the same Vercel domain — this also sidesteps CORS entirely) and redeploy.
+
+**⚠️ Limitation:** Vercel's deployed bundle is read-only, so the function copies the seed data into `/tmp` on cold start. `/tmp` is wiped whenever a new instance spins up (new deploy, scale event, or after inactivity) and isn't shared across instances — so **signups, placed orders, and admin edits will randomly disappear**. Reads (browsing restaurants/menus) work fine. Use this only for a quick portfolio demo, not anything where data needs to stick around — use Option A for that.
 
 ### Deploy to Netlify
 
@@ -172,9 +199,7 @@ Or connect the repo at vercel.com/new — Vercel auto-detects Vite. Set **Build 
 npm install -g netlify-cli
 netlify deploy --prod
 ```
-Or connect the repo at app.netlify.com — set **Build command** to `npm run build` and **Publish directory** to `dist`. A `netlify.toml` is included with a SPA redirect rule so client-side routes don't 404 on refresh.
-
-> **Note:** JSON Server is a *mock* backend meant for local development. For a real deployment, either deploy it separately (e.g. Render, Railway) and point `VITE_API_BASE_URL` at it, or swap the files in `src/services/` for calls to a real backend — the rest of the app doesn't need to change.
+Or connect the repo at app.netlify.com — set **Build command** to `npm run build` and **Publish directory** to `dist`. A `netlify.toml` is included with a SPA redirect rule so client-side routes don't 404 on refresh. Netlify doesn't run the JSON Server API for you, so point `VITE_API_BASE_URL` at an API hosted per Option A above.
 
 ---
 
